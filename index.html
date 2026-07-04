@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niña</title>
+<style>
+  :root{
+    --lila: #c9a8e0;
+    --rosa: #f5b8cf;
+    --rosa-pastel: #fbd9e6;
+    --plateado: #d9d9e8;
+    --morado: #a97cc9;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html, body{
+    height:100%;
+    width:100%;
+    overflow-x:hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+
+  body{
+    position:relative;
+    min-height:100vh;
+    background: linear-gradient(120deg, var(--rosa), var(--lila), var(--rosa-pastel), var(--plateado), var(--morado));
+    background-size: 400% 400%;
+    animation: fondoAnimado 18s ease infinite;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 40px 20px;
+  }
+
+  @keyframes fondoAnimado{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+  }
+
+  .contenido{
+    position:relative;
+    z-index:5;
+    max-width: 600px;
+  }
+
+  h1{
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: #6b3f7a;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  p.subtitulo{
+    color: #7a4d8f;
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    line-height:1.6;
+  }
+
+  /* ---- La notita ---- */
+  .nota-envoltorio{
+    position:relative;
+    display:inline-block;
+    cursor:pointer;
+  }
+
+  .nota-cerrada{
+    background: var(--lila);
+    color: #4a2a5c;
+    padding: 18px 30px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 22px rgba(120, 70, 150, 0.35);
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    user-select:none;
+  }
+
+  .nota-cerrada:hover{
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 26px rgba(120, 70, 150, 0.45);
+  }
+
+  .nota-cerrada span.icono{
+    display:block;
+    font-size:1.6rem;
+    margin-bottom:6px;
+  }
+
+  /* Modal de la nota abierta */
+  .modal-fondo{
+    display:none;
+    position:fixed;
+    inset:0;
+    background: rgba(80, 40, 100, 0.35);
+    backdrop-filter: blur(3px);
+    z-index:50;
+    align-items:center;
+    justify-content:center;
+    padding: 20px;
+  }
+
+  .modal-fondo.activo{
+    display:flex;
+  }
+
+  .nota-abierta{
+    position:relative;
+    background: linear-gradient(160deg, #e6cef2, var(--lila));
+    color: #4a2a5c;
+    padding: 45px 35px;
+    border-radius: 22px;
+    max-width: 420px;
+    width:100%;
+    box-shadow: 0 20px 50px rgba(90, 40, 120, 0.5);
+    text-align:center;
+    overflow:hidden;
+    animation: aparecerNota 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  @keyframes aparecerNota{
+    0%{ transform: scale(0.6); opacity:0; }
+    100%{ transform: scale(1); opacity:1; }
+  }
+
+  .nota-abierta h2{
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+    color: #5a2f70;
+  }
+
+  .nota-abierta p{
+    font-size: 1.15rem;
+    line-height: 1.5;
+    position:relative;
+    z-index:2;
+  }
+
+  .cerrar-modal{
+    position:absolute;
+    top: 12px;
+    right: 16px;
+    background:none;
+    border:none;
+    font-size: 1.3rem;
+    color: #5a2f70;
+    cursor:pointer;
+    z-index:3;
+    line-height:1;
+  }
+
+  .estrella{
+    position:absolute;
+    pointer-events:none;
+    color: #fff2c2;
+    font-size: 18px;
+    animation: brillar 1.2s ease-in forwards;
+    z-index:1;
+  }
+
+  @keyframes brillar{
+    0%{ transform: translateY(0) scale(0) rotate(0deg); opacity:0; }
+    20%{ opacity:1; transform: translateY(-10px) scale(1.1) rotate(60deg); }
+    100%{ transform: translateY(-90px) scale(0.3) rotate(180deg); opacity:0; }
+  }
+
+  /* ---- Flores cayendo ---- */
+  .flor{
+    position:fixed;
+    top:-60px;
+    pointer-events:none;
+    z-index:2;
+    animation-name: caer, mecer;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+
+  @keyframes caer{
+    0%{ transform: translateY(-10vh) rotate(0deg); }
+    100%{ transform: translateY(110vh) rotate(360deg); }
+  }
+
+  @keyframes mecer{
+    0%, 100%{ margin-left: 0px; }
+    50%{ margin-left: 40px; }
+  }
+
+  footer{
+    position:relative;
+    z-index:5;
+    margin-top: 30px;
+    color: #6b3f7a;
+    font-size: 0.85rem;
+    opacity:0.8;
+  }
+
+  @media (max-width: 480px){
+    .nota-cerrada{ padding:14px 22px; font-size:1rem; }
+    .nota-abierta{ padding:35px 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="contenido">
+    <h1>Te amo</h1>
+    <p class="subtitulo">
+      Me siento realmente mal por lo que ocurrio<br>
+      Quiero seguir recibiendo fotos tuyas, no como una obligacion, sino<br>
+      Como algo que te nazca...<br>
+      Espero y digas que chi me seguiras pasando fotitos :c 
+      porque no sabes lo feliz que soy cuando me mandas fotos tuyas.
+    </p>
+
+    <div class="nota-envoltorio" id="abrirNota">
+      <div class="nota-cerrada">
+        <span class="icono">💌</span>
+        Toca para abrir mi nota
+      </div>
+    </div>
+  </div>
+
+  <footer>hecho con cariño para ti</footer>
+
+  <div class="modal-fondo" id="modalFondo">
+    <div class="nota-abierta" id="notaAbierta">
+      <button class="cerrar-modal" id="cerrarModal">✕</button>
+      <h2>✨</h2>
+      <p>Te amo mucho mi niña</p>
+    </div>
+  </div>
+
+<script>
+  // ---------- Flores cayendo ----------
+  const contenedorFlores = document.body;
+
+  function svgLirio(color){
+    return `<svg width="46" height="46" viewBox="0 0 100 100">
+      <g fill="${color}">
+        <ellipse cx="50" cy="30" rx="10" ry="26" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="30" rx="10" ry="26" transform="rotate(60 50 50)"/>
+        <ellipse cx="50" cy="30" rx="10" ry="26" transform="rotate(120 50 50)"/>
+        <ellipse cx="50" cy="30" rx="10" ry="26" transform="rotate(180 50 50)"/>
+        <ellipse cx="50" cy="30" rx="10" ry="26" transform="rotate(240 50 50)"/>
+        <ellipse cx="50" cy="30" rx="10" ry="26" transform="rotate(300 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="9" fill="#fff3b0"/>
+    </svg>`;
+  }
+
+  function svgTulipan(color){
+    return `<svg width="42" height="42" viewBox="0 0 100 100">
+      <path d="M50 20 C30 20 25 45 30 60 C35 55 45 55 50 65 C55 55 65 55 70 60 C75 45 70 20 50 20 Z" fill="${color}"/>
+      <rect x="47" y="60" width="6" height="30" fill="#8bbf7a"/>
+      <path d="M47 78 C35 78 30 85 30 90" stroke="#8bbf7a" stroke-width="4" fill="none"/>
+    </svg>`;
+  }
+
+  function svgRosa(color){
+    return `<svg width="44" height="44" viewBox="0 0 100 100">
+      <g fill="${color}">
+        <circle cx="50" cy="50" r="24"/>
+        <circle cx="50" cy="50" r="17" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="50" cy="50" r="10" fill="rgba(255,255,255,0.35)"/>
+      </g>
+      <path d="M50 74 C40 74 35 85 32 92" stroke="#7fa66b" stroke-width="4" fill="none"/>
+    </svg>`;
+  }
+
+  function svgNube(color){
+    // "nube" - flor tipo gypsophila / nube, racimo de pequeños puntitos
+    let puntos = "";
+    const posiciones = [[50,40],[38,50],[62,50],[46,58],[54,58],[32,42],[68,42],[50,55]];
+    posiciones.forEach(p=>{
+      puntos += `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${color}"/>`;
+    });
+    return `<svg width="40" height="40" viewBox="0 0 100 100">${puntos}</svg>`;
+  }
+
+  const generadores = [
+    () => svgLirio('#f7a8c4'),
+    () => svgTulipan('#fcd5e4'),
+    () => svgRosa('#ff8fb3'),
+    () => svgNube('#ffe3ef')
+  ];
+
+  function crearFlor(){
+    const flor = document.createElement('div');
+    flor.className = 'flor';
+    flor.innerHTML = generadores[Math.floor(Math.random()*generadores.length)]();
+
+    const izquierda = Math.random() * 100;
+    const duracionCaida = 8 + Math.random() * 8;
+    const duracionMecer = 2.5 + Math.random() * 2;
+    const retraso = Math.random() * 2;
+
+    flor.style.left = izquierda + 'vw';
+    flor.style.animationDuration = `${duracionCaida}s, ${duracionMecer}s`;
+    flor.style.animationDelay = `${retraso}s, 0s`;
+    flor.style.opacity = 0.85 + Math.random()*0.15;
+
+    contenedorFlores.appendChild(flor);
+
+    setTimeout(() => {
+      flor.remove();
+    }, (duracionCaida + retraso) * 1000 + 500);
+  }
+
+  // Ráfaga inicial al entrar a la página
+  for(let i = 0; i < 22; i++){
+    setTimeout(crearFlor, i * 120);
+  }
+
+  // Flores continuas, con menor frecuencia
+  setInterval(crearFlor, 700);
+
+  // ---------- Nota interactiva ----------
+  const abrirNota = document.getElementById('abrirNota');
+  const modalFondo = document.getElementById('modalFondo');
+  const cerrarModal = document.getElementById('cerrarModal');
+  const notaAbierta = document.getElementById('notaAbierta');
+
+  function crearEstrellitas(){
+    const simbolos = ['✨','⭐','💫','✦'];
+    for(let i = 0; i < 16; i++){
+      setTimeout(() => {
+        const estrella = document.createElement('span');
+        estrella.className = 'estrella';
+        estrella.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+        estrella.style.left = (10 + Math.random()*80) + '%';
+        estrella.style.top = (30 + Math.random()*50) + '%';
+        estrella.style.fontSize = (14 + Math.random()*14) + 'px';
+        notaAbierta.appendChild(estrella);
+        setTimeout(() => estrella.remove(), 1300);
+      }, i * 90);
+    }
+  }
+
+  abrirNota.addEventListener('click', () => {
+    modalFondo.classList.add('activo');
+    crearEstrellitas();
+  });
+
+  cerrarModal.addEventListener('click', () => {
+    modalFondo.classList.remove('activo');
+  });
+
+  modalFondo.addEventListener('click', (e) => {
+    if(e.target === modalFondo){
+      modalFondo.classList.remove('activo');
+    }
+  });
+
+  notaAbierta.addEventListener('click', () => {
+    crearEstrellitas();
+  });
+</script>
+
+</body>
+</html>
